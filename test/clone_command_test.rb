@@ -141,6 +141,16 @@ class CloneCommandTest < Minitest::Test
     assert_nil status
   end
 
+  def test_clone_with_git_goget_reports_a_held_repository
+    url = "https://github.com/user/repo"
+    command = RecordingCloneCommand.new(5)
+
+    _, err, status = with_captured_ui { command.send(:clone_with_git_goget, url) }
+
+    assert_includes err, "The git goget audit held the repository: #{url}"
+    assert_equal 1, status
+  end
+
   def test_clone_with_git_goget_reports_a_failure
     command = RecordingCloneCommand.new(1)
 
