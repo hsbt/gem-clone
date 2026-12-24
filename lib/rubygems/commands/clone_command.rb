@@ -8,6 +8,7 @@ class Gem::Commands::CloneCommand < Gem::Command
   # git goget answers with these for a repository it deliberately left alone.
   GOGET_UNREACHABLE = 3
   GOGET_LOCAL_WORK = 4
+  GOGET_HELD = 5
 
   def initialize
     super 'clone', 'Clone a gem repository using git goget, ghq, or git'
@@ -151,6 +152,9 @@ Examples:
       terminate_interaction 1
     when GOGET_LOCAL_WORK
       alert_warning "Left the existing checkout alone: #{url}"
+    when GOGET_HELD
+      alert_error "The git goget audit held the repository: #{url}"
+      terminate_interaction 1
     else
       alert_error "Failed to clone repository with git goget."
       terminate_interaction 1
